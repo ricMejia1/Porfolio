@@ -2,13 +2,13 @@
 
 This repository contains the source code for my personal portfolio website. The site highlights my projects, skills, and experiences as a Mechatronics and Manufacturing Engineer with a strong focus on embedded systems, automation, and software development.  
 
-Live Site: [https://ricardomejia.dev/](#) 
+Live Site: [https://ricardomejia.dev/](https://ricardomejia.dev/)
 
 ---
 
 ## Features  
 - Light-only professional engineering portfolio design
-- Technical hero board focused on robotics, controls, capstone work, and launch engineering
+- Engineering introduction focused on robotics, controls, manufacturing, and hardware integration
 - Keyboard shortcuts for quick navigation  
   - `G` or `/` → Open quick navigation  
   - `?` → Open keyboard shortcut help  
@@ -55,5 +55,5 @@ To deploy:
 ## Contact  
 If you would like to connect:  
 - GitHub: [@ricMejia1](https://github.com/ricMejia1)  
-- LinkedIn: [www.linkedin.com/in/ricardo-mejia-m8](#)  
+- LinkedIn: [Ricardo Mejia](https://www.linkedin.com/in/ricardo-mejia-m8/)
 - Email: richmejia210@gmail.com

@@ -7,6 +7,7 @@ const state = {
 };
 
 const PROJECT_ORDER = [
+  'microbuoy',
   'cruisecontrolcar',
   'mxet400-mini-project-2',
   'SCUTTLEROBOT',
@@ -124,10 +125,10 @@ const renderProjects = (filter = 'all') => {
     const onerr = "this.onerror=null; this.src='" + IMG_FALLBACK + "'";
 
     card.innerHTML =
-      '<div class="thumb-frame ' + (p.imageFit === 'contain' ? 'fit-contain' : 'fit-cover') + '">' +
+      (p.img ? '<div class="thumb-frame ' + (p.imageFit === 'contain' ? 'fit-contain' : 'fit-cover') + '">' +
       '<img loading="lazy" src="' + (p.img || IMG_FALLBACK) + '" alt="' + (p.title || 'Project') +
       ' cover" class="thumb" onerror="' + onerr + '">' +
-      '</div>' +
+      '</div>' : '') +
       '<h3 style="margin-top:10px">' + (p.title || '') + '</h3>' +
       '<p class="muted">' + (p.summary || '') + '</p>' +
       '<div>' + ((p.badges || []).map(function(b){ return "<span class=\'tag\'>" + b + "</span>"; }).join('')) + '</div>' +
@@ -233,12 +234,14 @@ function openMenu(){
   bodyEl.classList.add('menu-open','no-scroll');
   backdrop.hidden = false;
   panel.setAttribute('aria-hidden','false');
+  panel.inert = false;
   openBtn.setAttribute('aria-expanded','true');
   closeBtn.focus();
 }
 function closeMenu(){
   bodyEl.classList.remove('menu-open','no-scroll');
   panel.setAttribute('aria-hidden','true');
+  panel.inert = true;
   openBtn.setAttribute('aria-expanded','false');
   setTimeout(()=>{ backdrop.hidden = true; }, 200);
   openBtn.focus();
@@ -264,7 +267,7 @@ document.addEventListener('keydown', (e)=>{
   const tag = (e.target.tagName||'').toLowerCase();
   const typing = tag==='input' || tag==='textarea' || e.target.isContentEditable;
   const k = e.key;
-  if (k==='?' || (e.shiftKey && k==='/')) { e.preventDefault(); $('#helpModal')?.showModal(); return; }
+  if (!typing && (k==='?' || (e.shiftKey && k==='/'))) { e.preventDefault(); $('#helpModal')?.showModal(); return; }
   if (k==='Escape') { $('#helpModal')?.close(); $('#quickNav')?.close(); return; }
   if (!typing && (k.toLowerCase()==='g' || k==='/')) { e.preventDefault(); openQuickNav(); return; }
 });
@@ -274,8 +277,8 @@ $('#year').textContent = new Date().getFullYear();
 
 // JSON-LD
 $('#jsonld').textContent = JSON.stringify({
-  "@context":"https://schema.org","@type":"Person",name:"Ricardo Mejia",jobTitle:"Engineering Student",url: location.href,
-  sameAs:["https://github.com/ricMejia1","https://www.linkedin.com/in/ricardo-mejia-a64929251/"],
+  "@context":"https://schema.org","@type":"Person",name:"Ricardo Mejia",jobTitle:"Engineering Student",url:"https://ricardomejia.dev/",
+  sameAs:["https://github.com/ricMejia1","https://www.linkedin.com/in/ricardo-mejia-m8/"],
   knowsAbout:["ROS 2","Universal Robots UR3e","Yaskawa Motoman","PLC/HMI","Manufacturing Automation","Controls","Embedded Systems","STM32","IoT","CAD"],
   affiliation:{"@type":"CollegeOrUniversity","name":"Texas A&M University"}
 });

@@ -2,6 +2,15 @@
 // Access via global: window.PROJECTS
 window.PROJECTS = [
   {
+    id:'microbuoy',
+    title:'NASA VITAL Micro Buoy',
+    img:'./assets/microbuoy-integrated-pcb.png',
+    imageFit:'contain',
+    badges:['embedded','design','team'],
+    summary:'In progress at Texas A&M: schematic and PCB design, sensor integration, power distribution, and electronics packaging for an environmental buoy.',
+    details:`<p>I contribute to hardware integration for this Texas A&M research and capstone project.</p><ul><li>My work includes schematic and PCB design in KiCad, sensors, power distribution, battery and solar integration, electronics packaging, and prototype testing.</li><li>The original Shield PCB interfaces with a Nucleo board and external modules. The integrated PCB revision brings the controller and additional electronics onto a motherboard.</li><li>Relevant technologies include embedded systems and LoRa communication.</li></ul><div class="pcb-gallery"><figure><img src="./assets/microbuoy-shield-pcb.png" alt="CAD render of the original Micro Buoy Shield PCB" loading="lazy"><figcaption>Shield PCB - CAD render</figcaption></figure><figure><img src="./assets/microbuoy-integrated-pcb.png" alt="CAD render of the Micro Buoy integrated Rev 2 PCB" loading="lazy"><figcaption>Integrated PCB - CAD render</figcaption></figure></div><p><strong>Status:</strong> In progress. These renders illustrate prototype designs; they do not establish completed fabrication, assembly, or hardware validation.</p>`
+  },
+  {
   id:'cruisecontrolcar',
   title:'Cruise Control Car & System',
   badges:['embedded','robotics','development','analysis/simulation','ros2','team'],
@@ -21,7 +30,7 @@ window.PROJECTS = [
       <li>Moved from a super-loop structure to FreeRTOS tasks for sensing, control, actuation, display, telemetry, and input handling</li>
       <li>Collected and analyzed 20 rad/s and 30 rad/s test data to compare simulated and physical system response</li>
     </ul>
-    <p><strong>Results:</strong> Demonstrated stable speed regulation at a 30 rad/s target with 1.55% overshoot and approximately 5.62% measured steady-state error in hardware testing.</p>
+    <p><strong>Testing:</strong> Compared simulated and measured speed response to evaluate controller behavior.</p>
     <p><strong>Focus:</strong> ROS 2, FreeRTOS, PI control, encoder feedback, PWM motor control, system identification, Simulink, telemetry, and applied mechatronics.</p>
   `
   },
@@ -216,9 +225,9 @@ window.PROJECTS = [
 
   {
     id:'PBE',
-    title:'PBE Website Co-Developer',
+    title:'PBE Website',
     badges:['development','design','web','team'],
-    summary:'Marketing/info site for the PBE project with clean sections and CTAs.',
+    summary:'As Webmaster for PBE - Professional Brotherhood of Engineers, I co-developed the organization website.',
     img:'./assets/project-8.png',
     imageFit:'contain',
     links:{
@@ -229,7 +238,7 @@ window.PROJECTS = [
       { label: 'Code', url: 'https://github.com/DhruvHalderia/PBEWebsite' },
       { label: 'Website', url: 'https://pbetamu.com/' },
     ],
-    details:`<p><strong>Stack:</strong> HTML, CSS (utility classes), light JS.</p><ul><li>Landing page, features, and contact forms (mailto).</li><li>Fast, accessible components and sticky header.</li><li>Deployed via GitHub Pages with custom domain.</li></ul>`
+    details:`<p>As Webmaster for PBE - Professional Brotherhood of Engineers, I co-developed the website and worked on page layout, navigation, and contact information.</p><p><strong>Tools:</strong> HTML, CSS, and JavaScript. Hosted on GitHub Pages with a custom domain.</p>`
   },
 
   {
@@ -247,7 +256,7 @@ window.PROJECTS = [
       { label: 'Code', url: 'https://github.com/ricMejia1/Sack_O_Games' },
       { label: 'Play', action: 'game', game: 'menu' }, // game launcher  
     ],
-    details:`<p><strong>Stack:</strong> HTML, CSS, JavaScript (modules).</p><ul><li>Multiple casual games (e.g., tic-tac-toe, Snake, Math Game).</li><li>Local settings.</li><li>Mobile-first controls with accessible keyboard input.</li></ul>`
+    details:`<p>I developed a Python game collection with a graphical interface and modular game logic.</p><p>The Play button opens browser demos implemented in HTML, CSS, and JavaScript.</p>`
   },
 
   {
