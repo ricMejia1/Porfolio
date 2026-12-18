@@ -161,12 +161,12 @@ window.PROJECTS = [
     img:'./assets/project-4.png',
     imageFit:'contain',
     links:{
-      code:'https://github.com/ricMejia1/SmartGlow-w-IoT.git',
-      live:'https://drive.google.com/drive/folders/1qkIUoG9tqhSB6-Iv2N89J7lXyul8X8fk?usp=drive_link'
+      code:'https://github.com/ricMejia1/SmartGlow-w-IoT/tree/17f6648d7a8b0662bd98630668378f0d05086d28',
+      live:'/projects/smartglow/'
     },
     customButtons: [
-      { label:'Code',  url:'https://github.com/ricMejia1/SmartGlow-w-IoT.git' },
-      { label:'Drive', url:'https://drive.google.com/drive/folders/1qkIUoG9tqhSB6-Iv2N89J7lXyul8X8fk?usp=drive_link' }
+      { label:'Project page', url:'/projects/smartglow/' },
+      { label:'Release 17f6648', url:'https://github.com/ricMejia1/SmartGlow-w-IoT/tree/17f6648d7a8b0662bd98630668378f0d05086d28' }
     ],
     details:`<p><strong>Stack:</strong> STM32 HAL, Raspberry Pi gateway, Flask/JavaScript dashboard, sensors, and servo actuation.</p><ul><li>Built embedded sensing and actuation logic for physical light-switch control.</li><li>Connected the embedded device to a web-facing dashboard for configuration and monitoring.</li><li>Focused on practical IoT integration: sensor input, actuator output, communication, and troubleshooting.</li></ul>`
   },
