@@ -1,4 +1,4 @@
-﻿// ------- Utilities -------
+// ------- Utilities -------
 const $  = (sel, root=document) => root.querySelector(sel);
 const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
 
@@ -70,19 +70,22 @@ const IMG_FALLBACK = 'data:image/svg+xml,' + encodeURIComponent(
   '</svg>'
 );
 
-const renderProjects = (filter = 'all') => {
+const renderProjects = (filter = 'featured') => {
   const root = $('#projectGrid');
   if (!root) return;
   root.innerHTML = '';
 
   const all = Array.isArray(state.projects) ? state.projects : [];
   const list = all
-    .filter(p => filter === 'all' || (p.badges || []).includes(filter))
+    .filter(p => filter === 'all' || (filter === 'featured' ? p.featured : (p.badges || []).includes(filter)))
     .sort((a, b) => {
       const aRank = PROJECT_ORDER.includes(a.id) ? PROJECT_ORDER.indexOf(a.id) : PROJECT_ORDER.length;
       const bRank = PROJECT_ORDER.includes(b.id) ? PROJECT_ORDER.indexOf(b.id) : PROJECT_ORDER.length;
       return aRank - bRank;
     });
+  const counter = $('#projectCount');
+  if (counter) counter.textContent = 'Showing ' + list.length + ' of ' + all.length + ' projects';
+  $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
 
   function buildButtonsRow(p) {
     const out = [];
@@ -97,7 +100,7 @@ const renderProjects = (filter = 'all') => {
 
       const ok = btn && btn.url && btn.url !== '#';
       return ok
-        ? `<a class="btn" href="${btn.url}" target="_blank" rel="noreferrer">${btn.label || 'Link'}</a>`
+        ? `<a class="btn" href="${btn.url}"${btn.url.startsWith("/") || btn.url.startsWith("./") ? "" : ' target="_blank" rel="noreferrer"'}>${btn.label || 'Link'}</a>`
         : `<span class="btn" aria-disabled="true">${(btn && btn.label) || 'Link'}</span>`;
     }
 
@@ -122,18 +125,19 @@ const renderProjects = (filter = 'all') => {
     const card = document.createElement('article');
     card.className = 'card project-card';
 
-    const onerr = "this.onerror=null; this.src='" + IMG_FALLBACK + "'";
-
     card.innerHTML =
       (p.img ? '<div class="thumb-frame ' + (p.imageFit === 'contain' ? 'fit-contain' : 'fit-cover') + '">' +
       '<img loading="lazy" src="' + (p.img || IMG_FALLBACK) + '" alt="' + (p.title || 'Project') +
-      ' cover" class="thumb" onerror="' + onerr + '">' +
+      ' cover" class="thumb" tabindex="0" role="button" aria-label="Enlarge project image">' +
       '</div>' : '') +
-      '<h3 style="margin-top:10px">' + (p.title || '') + '</h3>' +
+      '<div class="project-meta">' + (p.category || 'Engineering project') + '</div>' +
+      '<h3>' + (p.title || '') + '</h3>' +
       '<p class="muted">' + (p.summary || '') + '</p>' +
-      '<div>' + ((p.badges || []).map(function(b){ return "<span class=\'tag\'>" + b + "</span>"; }).join('')) + '</div>' +
+      '<div class="project-tags">' + ((p.badges || []).slice(0,4).map(function(b){ return "<span class=\'tag\'>" + b + "</span>"; }).join('')) + '</div>' +
       '<div class="actions no-print">' + buildButtonsRow(p) + '</div>';
 
+    const image = card.querySelector("img.thumb");
+    image?.addEventListener("error", () => { image.src = IMG_FALLBACK; }, {once:true});
     root.appendChild(card);
   }
 
@@ -191,6 +195,7 @@ document.addEventListener('click', (e) => {
     const msg  = (fd.get('message')|| '').toString().trim();
     const trap = (fd.get('_gotcha')|| '').toString().trim();
     if (!name || !email || !msg) { status.textContent = 'Please fill out all fields.'; return; }
+    if (!form.elements.email.validity.valid) { status.textContent = 'Please enter a valid email address.'; form.elements.email.focus(); return; }
     if (trap) { status.textContent = 'Spam blocked.'; return; }
 
     try {
@@ -217,8 +222,7 @@ document.addEventListener('click', (e) => {
       }
     } catch (err) {
       // Network problem: fall back to the form's native submit (no-JS path)
-      status.textContent = 'Network issue detected. Trying fallback...';
-      form.submit(); // uses the action/method attributes
+      status.textContent = 'Network issue detected. Please try again or email me directly.';
     } finally {
       btn.disabled = false; btn.textContent = 'Send';
     }
@@ -269,7 +273,7 @@ document.addEventListener('keydown', (e)=>{
   const k = e.key;
   if (!typing && (k==='?' || (e.shiftKey && k==='/'))) { e.preventDefault(); $('#helpModal')?.showModal(); return; }
   if (k==='Escape') { $('#helpModal')?.close(); $('#quickNav')?.close(); return; }
-  if (!typing && (k.toLowerCase()==='g' || k==='/')) { e.preventDefault(); openQuickNav(); return; }
+  if (!typing && !document.querySelector('dialog[open]') && (k.toLowerCase()==='g' || k==='/')) { e.preventDefault(); openQuickNav(); return; }
 });
 
 // Year
@@ -277,10 +281,10 @@ $('#year').textContent = new Date().getFullYear();
 
 // JSON-LD
 $('#jsonld').textContent = JSON.stringify({
-  "@context":"https://schema.org","@type":"Person",name:"Ricardo Mejia",jobTitle:"Engineering Student",url:"https://ricardomejia.dev/",
+  "@context":"https://schema.org","@type":"Person",name:"Ricardo Mejia",jobTitle:"Mechatronics Engineer",url:"https://ricardomejia.dev/",
   sameAs:["https://github.com/ricMejia1","https://www.linkedin.com/in/ricardo-mejia-m8/"],
   knowsAbout:["ROS 2","Universal Robots UR3e","Yaskawa Motoman","PLC/HMI","Manufacturing Automation","Controls","Embedded Systems","STM32","IoT","CAD"],
-  affiliation:{"@type":"CollegeOrUniversity","name":"Texas A&M University"}
+  alumniOf:{"@type":"CollegeOrUniversity","name":"Texas A&M University"}
 });
 
 
@@ -300,6 +304,10 @@ $('#jsonld').textContent = JSON.stringify({
     imgEl.alt = img.alt || 'Preview';
     captionEl.textContent = img.alt || 'Preview';
     dlg.showModal();
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('img.thumb')) { e.preventDefault(); e.target.click(); }
   });
 
   // Close via button
@@ -333,5 +341,6 @@ $('#jsonld').textContent = JSON.stringify({
   backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+
 
 

@@ -1,29 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SmartGlow IoT Light System · Ricardo Mejia</title>
-  <link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartGlow IoT Light System | Ricardo Mejia</title>
+<meta name="description" content="Texas A&M SmartGlow embedded lighting project with STM32 assembly, Raspberry Pi, Flask dashboard, sensing and servo actuation.">
+<link rel="canonical" href="https://ricardomejia.dev/projects/smartglow/">
+<link rel="stylesheet" href="/styles.css?v=20261222">
+<link rel="icon" href="/assets/tab_image.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <nav class="container" aria-label="Portfolio"><a class="btn" href="/#projects">Back to projects</a></nav>
-  <main class="container">
-    <p class="eyebrow">Embedded systems · Texas A&amp;M ESET 349</p>
-    <h1>SmartGlow IoT Light System</h1>
-    <p>The SmartGlow team demonstrated a prototype that sensed door movement and motion and used a servo to operate a physical light switch. An STM32 handled sensing and actuation. A Raspberry Pi hosted the Flask and JavaScript dashboard for monitoring and control.</p>
-    <p>Ricardo Mejia contributed to sensing, actuation and the dashboard.</p>
-    <h2>Prototype photographs and schematic</h2>
-    <ul>
-      <li><a href="https://github.com/ricMejia1/SmartGlow-w-IoT/blob/17f6648d7a8b0662bd98630668378f0d05086d28/docs/Demo1.jpg">Demo photo 1</a></li>
-      <li><a href="https://github.com/ricMejia1/SmartGlow-w-IoT/blob/17f6648d7a8b0662bd98630668378f0d05086d28/docs/Demo2.jpg">Demo photo 2</a></li>
-      <li><a href="https://github.com/ricMejia1/SmartGlow-w-IoT/blob/17f6648d7a8b0662bd98630668378f0d05086d28/docs/schematic.pdf">Hardware schematic (PDF)</a></li>
-    </ul>
-    <h2>Firmware and dashboards</h2>
-    <p><a href="https://github.com/ricMejia1/SmartGlow-w-IoT/tree/17f6648d7a8b0662bd98630668378f0d05086d28">Release 17f6648</a> includes the STM32 firmware, MKR1000 bridge experiment and both dashboards. Both dashboards default to localhost. The exact dashboard and firmware revisions used together in the demonstration remain unverified.</p>
-    <ul>
-      <li><a href="https://github.com/ricMejia1/SmartGlow-w-IoT/blob/17f6648d7a8b0662bd98630668378f0d05086d28/expansion/dashboard/bench-review.md">Dashboard and firmware compatibility notes</a></li>
-    </ul>
-  </main>
-</body>
-</html>
+<main class="container case-main">
+<nav class="case-nav" aria-label="Portfolio"><a class="brand" href="/"><img src="/assets/rm-mark.webp" alt="" width="43" height="30"><span>Ricardo Mejia</span></a><a class="text-link" href="/#projects">← All projects</a></nav>
+<div class="case-hero">
+  <div>
+    <p class="eyebrow">Texas A&amp;M · ESET 349 · Team project</p>
+    <h1>SmartGlow<span class="hero-dot">.</span></h1>
+    <p class="lead">A connected light-switch prototype using door and motion sensing, STM32 control, servo actuation and a Raspberry Pi dashboard.</p>
+    <p><strong>My role:</strong> Sensing, actuation and dashboard contribution.</p>
+    <div class="case-actions"><a class="btn primary" href="https://github.com/ricMejia1/SmartGlow-w-IoT" target="_blank" rel="noopener">View GitHub repository ↗</a><a class="btn" href="https://github.com/ricMejia1/SmartGlow-w-IoT/tree/main/expansion" target="_blank" rel="noopener">Firmware &amp; dashboards ↗</a></div>
+  </div>
+  <img src="/assets/smartglow-schematic.webp" alt="SmartGlow hardware schematic">
+</div>
+<section class="case-section"><h2>Hardware and control logic</h2><p>The team demonstrated an embedded system that used door and motion sensing to operate a physical switch. An STM32 handled sensing and actuation; the Raspberry Pi hosted the Flask and JavaScript dashboard for monitoring and control.</p>
+<div class="case-figures"><figure><img src="/assets/smartglow-schematic.webp" alt="Hardware schematic" loading="lazy"><figcaption>Hardware schematic</figcaption></figure><figure><img src="/assets/smartglow-flowchart.webp" alt="Control flowchart" loading="lazy"><figcaption>Control flowchart</figcaption></figure></div>
+<div class="case-actions"><a class="btn" href="https://github.com/ricMejia1/SmartGlow-w-IoT/blob/main/docs/Demo1.jpg" target="_blank" rel="noopener">Demo photograph 1 ↗</a><a class="btn" href="https://github.com/ricMejia1/SmartGlow-w-IoT/blob/main/docs/Demo2.jpg" target="_blank" rel="noopener">Demo photograph 2 ↗</a><a class="btn" href="https://github.com/ricMejia1/SmartGlow-w-IoT/blob/main/docs/schematic.pdf" target="_blank" rel="noopener">Schematic PDF ↗</a></div>
+</section>
+<section class="case-section"><h2>Firmware and dashboards</h2><div class="case-evidence"><div class="card"><strong>STM32</strong><p>Original and expanded assembly firmware.</p></div><div class="card"><strong>MKR1000</strong><p>Archived Arduino bridge experiment.</p></div><div class="card"><strong>Flask</strong><p>Two local Python dashboard revisions and JavaScript interfaces.</p></div></div>
+<p class="case-note"><strong>Archive validation:</strong> The team demonstration worked. Both dashboard revisions passed mock-serial checks and default to localhost, but the exact firmware/dashboard pairing used in the demonstration remains unconfirmed.</p>
+<a class="text-link" href="https://github.com/ricMejia1/SmartGlow-w-IoT/blob/main/expansion/dashboard/bench-review.md" target="_blank" rel="noopener">Read the compatibility review ↗</a></section>
+<footer class="footer-inner"><span>Ricardo Mejia · Engineering portfolio</span><a href="/#projects">← More projects</a></footer>
+</main></body></html>

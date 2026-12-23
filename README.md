@@ -1,59 +1,27 @@
-# Ricardo Mejia – Portfolio Website
+# Ricardo Mejia — Engineering Portfolio
 
-This repository contains the source code for my personal portfolio website. The site highlights my projects, skills, and experiences as a Mechatronics and Manufacturing Engineer with a strong focus on embedded systems, automation, and software development.  
+Live site: [ricardomejia.dev](https://ricardomejia.dev/)
 
-Live Site: [https://ricardomejia.dev/](https://ricardomejia.dev/)
+The static portfolio showcases Ricardo's Texas A&M mechatronics engineering degree, industrial engineering internships, and selected engineering and software projects. Public team repositories retain their original provenance.
 
----
+## Site structure
 
-## Features  
-- Light-only professional engineering portfolio design
-- Engineering introduction focused on robotics, controls, manufacturing, and hardware integration
-- Keyboard shortcuts for quick navigation  
-  - `G` or `/` → Open quick navigation  
-  - `?` → Open keyboard shortcut help  
-  - `Esc` → Close dialogs  
-- Responsive design with a mobile-friendly navigation menu  
-- Resume download button  
-- Experience and project sections designed for clarity and professionalism  
-- Contact form integrated with Formspree  
+- `index.html`: graduate profile, featured projects, skills, experience and contact.
+- `projects.js`: 15-project catalogue with category filters and the current public repository links.
+- `projects/nasa-vital-micro-buoy/`: capstone case study, hardware contributions and documented testing limitations.
+- `projects/smartglow/`: IoT project case study and current firmware/dashboard archive.
+- `GradeCalculator.html`: standalone weighted grade utility.
+- `games.js`: existing interactive browser game collection.
+- `contact.html`, `thanks.html`: contact and confirmation pages.
 
----
+## Local development
 
-## Tech Stack  
-- HTML5 – structure  
-- CSS3 – styling and responsive design  
-- Vanilla JavaScript – interactivity, keyboard shortcuts, and particle effects  
-- Formspree – backendless form submissions  
-- GitHub Pages – hosting  
-
----
-
-## Sections  
-- Home – engineering profile and current technical focus  
-- Skills – technical abilities  
-- Experience – professional roles and internships  
-- Projects – selected engineering and software work  
-- Contact – email form for communication  
-
----
-
-## Getting Started  
-To run locally:  
-```bash
-git clone https://github.com/ricMejia1/portfolio.git
-cd portfolio
-open index.html   # or double-click index.html
+```sh
+git clone https://github.com/ricMejia1/Porfolio.git
+cd Porfolio
+python -m http.server 8000
 ```
 
-To deploy:  
-- Push changes to the `main` branch  
-- Enable GitHub Pages in repository settings (root, `/main`)  
+Open http://localhost:8000. The site uses HTML, CSS and JavaScript without a build step. GitHub Pages publishes `main`; `CNAME` preserves the custom domain. Form submissions use the existing Formspree endpoint.
 
----
-
-## Contact  
-If you would like to connect:  
-- GitHub: [@ricMejia1](https://github.com/ricMejia1)  
-- LinkedIn: [Ricardo Mejia](https://www.linkedin.com/in/ricardo-mejia-m8/)
-- Email: richmejia210@gmail.com
+All new capstone and vehicle photos are from the corresponding public GitHub project archives. Images are optimized for the web; the original engineering files remain in their repositories. The case study distinguishes tested prototype observations from modeled performance and open validation needs.

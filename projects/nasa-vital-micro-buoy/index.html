@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NASA VITAL Micro Buoy | Ricardo Mejia</title>
+<meta name="description" content="Texas A&M mechatronics capstone case study: custom KiCad PCBs, embedded sensing, LoRa telemetry, buoy stability and system integration.">
+<link rel="canonical" href="https://ricardomejia.dev/projects/nasa-vital-micro-buoy/">
+<link rel="stylesheet" href="/styles.css?v=20261222">
+<link rel="icon" href="/assets/tab_image.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="container case-main">
+  <nav class="case-nav" aria-label="Portfolio"><a class="brand" href="/"><img src="/assets/rm-mark.webp" alt="" width="43" height="30"><span>Ricardo Mejia</span></a><a class="text-link" href="/#projects">← All projects</a></nav>
+  <div class="case-hero">
+    <div>
+      <p class="eyebrow">Texas A&amp;M · 2026 · ESET 419/420 capstone</p>
+      <h1>NASA VITAL<br>Micro Buoy<span class="hero-dot">.</span></h1>
+      <p class="lead">A modular, solar-assisted freshwater monitoring buoy with onboard logging and wireless telemetry to a shore-side control dashboard.</p>
+      <p><strong>My role:</strong> Hardware engineer — KiCad PCB design, power and sensor interfaces, embedded integration, troubleshooting, and ballast analysis.</p>
+      <div class="case-actions"><a class="btn primary" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy" target="_blank" rel="noopener">View GitHub repository ↗</a><a class="btn" href="#validation">Test evidence ↓</a></div>
+    </div>
+    <img class="case-portrait" src="/assets/nasa-prototype.webp" alt="Assembled black micro buoy with a solar panel">
+  </div>
+  <section class="case-section">
+    <h2>From electronics to integrated prototype</h2>
+    <p>The team's design combined a 3D-printed hull, removable electronics core, renewable power, environmental sensors, and a laptop dashboard. I helped route signals and power, integrate the hardware with the firmware, and bring up the core for team testing.</p>
+    <div class="case-figures">
+      <figure><img src="/assets/nasa-rev-c-shield.webp" alt="Fabricated Rev C shield installed on an STM32 Nucleo" loading="lazy"><figcaption>Rev C fabricated shield fitted to the Nucleo.</figcaption></figure>
+      <figure><img src="/assets/nasa-sensor-core.webp" alt="Integrated sensor electronics inside the buoy" loading="lazy"><figcaption>Installed electronics, carrier, and cabling.</figcaption></figure>
+      <figure><img src="/assets/microbuoy-shield-pcb.png" alt="KiCad render of the shield PCB" loading="lazy"><figcaption>Shield PCB design render.</figcaption></figure>
+      <figure><img src="/assets/microbuoy-integrated-pcb.png" alt="KiCad render of preliminary Rev 2 motherboard" loading="lazy"><figcaption>Preliminary Rev 2 motherboard; not the demonstrated board.</figcaption></figure>
+    </div>
+    <p>The demonstrated prototype used the Rev C shield. A separate integrated motherboard study explored the MCU, USB, power, Wi-Fi, LoRa, storage and expansion. Its design files and local KiCad libraries are preserved in the public repository.</p>
+    <a class="text-link" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy/tree/main/hardware" target="_blank" rel="noopener">Explore PCB design history ↗</a>
+  </section>
+  <section class="case-section">
+    <h2>Telemetry and Mission Control</h2>
+    <div class="case-evidence">
+      <div class="card"><strong>STM32</strong><p>Environmental sensing, microSD logging, and core firmware.</p></div>
+      <div class="card"><strong>915 MHz</strong><p>LoRa telemetry from buoy to a Feather RP2040 shore receiver.</p></div>
+      <div class="card"><strong>USB serial</strong><p>Local Mission Control with live serial, simulation, and CSV replay.</p></div>
+    </div>
+    <img class="case-dashboard" src="/assets/nasa-mission-control.png" alt="Mission Control dashboard displaying simulated position and environmental readings" loading="lazy">
+    <p class="muted">Mission Control simulator screenshot. Shown telemetry is synthetic, not a field measurement.</p>
+    <a class="text-link" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy/tree/main/software" target="_blank" rel="noopener">Dashboard source and setup ↗</a>
+  </section>
+  <section class="case-section" id="validation">
+    <h2>Testing and engineering evidence</h2>
+    <div class="case-evidence">
+      <div class="card"><strong>27+ hours</strong><p>Scale enclosure ingress trial in tap water; the interior paper towel was dry at inspection.</p></div>
+      <div class="card"><strong>3.0 lb</strong><p>Minimum sampled added mass with a positive modeled righting arm at 15° and 30°.</p></div>
+      <div class="card"><strong>Prototype</strong><p>Final basic flotation demonstration and short-range telemetry observations.</p></div>
+    </div>
+    <p class="case-note"><strong>Validation limits:</strong> Controlled full-load flotation, timed self-righting, sustained radio and logging performance, and long-duration environmental endurance still require evidence. Ballast results are modeled; final installed mass is unverified.</p>
+    <div class="case-actions"><a class="btn" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy/blob/main/docs/testing-evidence.md" target="_blank" rel="noopener">Testing evidence ↗</a><a class="btn" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy/tree/main/mechanical" target="_blank" rel="noopener">CAD and ballast analysis ↗</a></div>
+    <p class="muted">A Texas A&amp;M student team capstone. Hull, firmware, telemetry, integration and testing were collaborative deliverables. My role and archived work are documented in the GitHub README.</p>
+  </section>
+  <footer class="footer-inner"><span>Ricardo Mejia · Engineering portfolio</span><a href="/#projects">← More projects</a></footer>
+</main>
+</body>
+</html>
