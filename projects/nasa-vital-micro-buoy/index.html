@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NASA VITAL Micro Buoy | Ricardo Mejia</title>
-<meta name="description" content="Texas A&M mechatronics capstone case study: custom KiCad PCBs, embedded sensing, LoRa telemetry, buoy stability and system integration.">
+<meta name="description" content="NASA VITAL research use case: scalable freshwater environmental monitoring for coastal and deltaic ecosystems, developed as a Texas A&M mechatronics capstone.">
 <link rel="canonical" href="https://ricardomejia.dev/projects/nasa-vital-micro-buoy/">
-<link rel="stylesheet" href="/styles.css?v=20261222">
+<link rel="stylesheet" href="/styles.css?v=20261223">
 <link rel="icon" href="/assets/tab_image.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -16,12 +16,24 @@
     <div>
       <p class="eyebrow">Texas A&amp;M · 2026 · ESET 419/420 capstone</p>
       <h1>NASA VITAL<br>Micro Buoy<span class="hero-dot">.</span></h1>
-      <p class="lead">A modular, solar-assisted freshwater monitoring buoy with onboard logging and wireless telemetry to a shore-side control dashboard.</p>
+      <p class="lead">A modular, solar-assisted freshwater monitoring buoy designed to support NASA VITAL research into coastal and deltaic ecosystems, with onboard logging and wireless telemetry to a shore-side dashboard.</p>
       <p><strong>My role:</strong> Hardware engineer — KiCad PCB design, power and sensor interfaces, embedded integration, troubleshooting, and ballast analysis.</p>
-      <div class="case-actions"><a class="btn primary" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy" target="_blank" rel="noopener">View GitHub repository ↗</a><a class="btn" href="#validation">Test evidence ↓</a></div>
+      <div class="case-actions"><a class="btn primary" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy" target="_blank" rel="noopener">View GitHub repository ↗</a><a class="btn" href="#mission">Research purpose ↓</a></div>
     </div>
     <img class="case-portrait" src="/assets/nasa-prototype.webp" alt="Assembled black micro buoy with a solar panel">
   </div>
+  <section class="case-section" id="mission">
+    <h2>Why this research matters</h2>
+    <p>Coastal and deltaic ecosystems are vulnerable to environmental change, yet collecting reliable data in these settings is challenging. Waves, moisture, salt exposure and prolonged outdoor operation can damage monitoring equipment or interrupt measurements. Gaps in the data make it harder for scientists to understand environmental conditions over time.</p>
+    <p>NASA's VITAL research program was the primary stakeholder for our Texas A&amp;M capstone, defining environmental requirements and deployment constraints. Our challenge was to develop a compact, repeatable, low-cost buoy platform that could protect its sensors and electronics while collecting environmental data. The project identified freshwater monitoring in the Rio Grande as the intended starting point for future field testing, with broader relevance to coastal and deltaic research.</p>
+    <div class="case-evidence">
+      <div class="card"><strong>Reliable data</strong><p>Monitor air and water temperature, humidity and wave motion while protecting the electronics in a stable enclosure.</p></div>
+      <div class="card"><strong>Scalable design</strong><p>Use modular sensor integration and 3D-printed parts to make multiple affordable units practical to manufacture and service.</p></div>
+      <div class="card"><strong>Field deployment</strong><p>Design for one-person, tool-free deployment, solar-assisted power, and wireless telemetry to reduce servicing demands.</p></div>
+    </div>
+    <p class="case-note"><strong>Research intent versus prototype results:</strong> Our team built and tested a demonstrator of the monitoring platform. Field deployment in the Rio Grande, long-duration autonomous operation, and environmental endurance were intended goals, not verified outcomes of the capstone.</p>
+    <p class="muted">Research context: Aggie Applied, NASA VITAL Micro Buoy Final Technical Report (December 2026), Executive Summary and Sections 1.1–1.3.</p>
+  </section>
   <section class="case-section">
     <h2>From electronics to integrated prototype</h2>
     <p>The team's design combined a 3D-printed hull, removable electronics core, renewable power, environmental sensors, and a laptop dashboard. I helped route signals and power, integrate the hardware with the firmware, and bring up the core for team testing.</p>
