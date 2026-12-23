@@ -5,7 +5,7 @@
 <title>NASA VITAL Micro Buoy | Ricardo Mejia</title>
 <meta name="description" content="NASA VITAL research use case: scalable freshwater environmental monitoring for coastal and deltaic ecosystems, developed as a Texas A&M mechatronics capstone.">
 <link rel="canonical" href="https://ricardomejia.dev/projects/nasa-vital-micro-buoy/">
-<link rel="stylesheet" href="/styles.css?v=20261223">
+<link rel="stylesheet" href="/styles.css?v=20261223b">
 <link rel="icon" href="/assets/tab_image.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -16,7 +16,7 @@
     <div>
       <p class="eyebrow">Texas A&amp;M · 2026 · ESET 419/420 capstone</p>
       <h1>NASA VITAL<br>Micro Buoy<span class="hero-dot">.</span></h1>
-      <p class="lead">A modular, solar-assisted freshwater monitoring buoy designed to support NASA VITAL research into coastal and deltaic ecosystems, with onboard logging and wireless telemetry to a shore-side dashboard.</p>
+      <p class="lead">Engineering a scalable sensing platform for NASA-funded environmental research — starting in the Rio Grande and designed to make reliable field data available to scientists and engineers.</p>
       <p><strong>My role:</strong> Hardware engineer — KiCad PCB design, power and sensor interfaces, embedded integration, troubleshooting, and ballast analysis.</p>
       <div class="case-actions"><a class="btn primary" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy" target="_blank" rel="noopener">View GitHub repository ↗</a><a class="btn" href="#mission">Research purpose ↓</a></div>
     </div>
@@ -24,17 +24,20 @@
   </div>
   <section class="case-section" id="mission">
     <h2>Why this research matters</h2>
-    <p>Coastal and deltaic ecosystems are vulnerable to environmental change, yet collecting reliable data in these settings is challenging. Waves, moisture, salt exposure and prolonged outdoor operation can damage monitoring equipment or interrupt measurements. Gaps in the data make it harder for scientists to understand environmental conditions over time.</p>
-    <p>NASA's VITAL research program was the primary stakeholder for our Texas A&amp;M capstone, defining environmental requirements and deployment constraints. Our challenge was to develop a compact, repeatable, low-cost buoy platform that could protect its sensors and electronics while collecting environmental data. The project identified freshwater monitoring in the Rio Grande as the intended starting point for future field testing, with broader relevance to coastal and deltaic research.</p>
-    <div class="case-evidence">
-      <div class="card"><strong>Reliable data</strong><p>Monitor air and water temperature, humidity and wave motion while protecting the electronics in a stable enclosure.</p></div>
-      <div class="card"><strong>Scalable design</strong><p>Use modular sensor integration and 3D-printed parts to make multiple affordable units practical to manufacture and service.</p></div>
-      <div class="card"><strong>Field deployment</strong><p>Design for one-person, tool-free deployment, solar-assisted power, and wireless telemetry to reduce servicing demands.</p></div>
+    <p class="case-intro">What if researchers could observe changes in a river continuously, rather than only when someone visits a monitoring site?</p>
+    <p>Drought, unusual environmental conditions and changing water availability make the Lower Rio Grande Valley an important place to study. Reliable, location-tagged observations can help researchers recognize patterns and investigate anomalies over time, instead of relying on isolated measurements.</p>
+    <p><strong>VITAL — the Virtual Institute for Temporal and Additive Learning —</strong> is a NASA-funded, multi-university research initiative led by UTRGV in collaboration with Texas A&amp;M, UT Austin, Prairie View A&amp;M and the Museum of South Texas History. The larger research effort aims to combine field measurements with NASA satellite observations and predictive modeling to better understand coastal and deltaic ecosystems, climate variability and community health.</p>
+    <p>Our Texas A&amp;M team focused on the engineering platform that makes those observations possible: a compact, affordable, repeatable micro buoy that collects sensor readings, preserves them locally and makes them available for research. The long-term vision is not a single buoy, but a distributed network of monitoring units, beginning in the Rio Grande and expanding to other waterways and coastal environments.</p>
+    <div class="case-evidence research-cards">
+      <div class="card"><strong>Observe</strong><p>Monitor water and air temperature, humidity, location and buoy motion at distributed sensing points.</p></div>
+      <div class="card"><strong>Preserve</strong><p>Record time-tagged readings on microSD and transfer them to a collection system so data can be examined later.</p></div>
+      <div class="card"><strong>Scale</strong><p>Repeatable manufacturing, modular electronics, solar-assisted operation and convenient deployment reduce the burden of expanding the network.</p></div>
     </div>
-    <p class="case-note"><strong>Research intent versus prototype results:</strong> Our team built and tested a demonstrator of the monitoring platform. Field deployment in the Rio Grande, long-duration autonomous operation, and environmental endurance were intended goals, not verified outcomes of the capstone.</p>
-    <p class="muted">Research context: Aggie Applied, NASA VITAL Micro Buoy Final Technical Report (December 2026), Executive Summary and Sections 1.1–1.3.</p>
+    <p>At the broader program level, these observations could support drought and ecosystem studies, early warning research for mosquito-borne disease, and even comparisons between drying river environments on Earth and ancient water features on Mars. Our buoy is one contribution to that larger research infrastructure, not a completed predictive model.</p>
+    <p class="case-note"><strong>Prototype versus vision:</strong> Our team demonstrated basic buoy operation. Distributed field deployment, sustained autonomous monitoring and integration into VITAL’s research data pipeline remain future work.</p>
+    <p class="case-sources">Research background: <a href="https://dmd.tamu.edu/nasa-vital/" target="_blank" rel="noopener">Texas A&amp;M DMD-Lab: VITAL</a> · <a href="https://engineering.tamu.edu/news/2025/11/advancing-coastal-research-with-ai-guided-3-d-printed-biodegradable-sensors.html" target="_blank" rel="noopener">Texas A&amp;M Engineering</a> · <a href="https://www.utrgv.edu/newsroom/2026/02/18/utrgv-awarded-1-2m-nasa-grant-to-develop-artificial-intelligence-enhanced-biodegradable-sensors.htm" target="_blank" rel="noopener">UTRGV research announcement</a>. Capstone context: Aggie Applied Final Technical Report, December 2026.</p>
   </section>
-  <section class="case-section">
+  <section class="case-section hardware-gallery">
     <h2>From electronics to integrated prototype</h2>
     <p>The team's design combined a 3D-printed hull, removable electronics core, renewable power, environmental sensors, and a laptop dashboard. I helped route signals and power, integrate the hardware with the firmware, and bring up the core for team testing.</p>
     <div class="case-figures">
@@ -47,15 +50,35 @@
     <a class="text-link" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy/tree/main/hardware" target="_blank" rel="noopener">Explore PCB design history ↗</a>
   </section>
   <section class="case-section">
-    <h2>Telemetry and Mission Control</h2>
+    <h2>From the river to the researcher</h2>
+    <p>For a distributed sensing network, collecting data is only half the challenge. It must also be retained and transferred reliably. Our architecture combines local storage with wireless monitoring, with a second connectivity path envisioned for future deployments.</p>
     <div class="case-evidence">
       <div class="card"><strong>STM32</strong><p>Environmental sensing, microSD logging, and core firmware.</p></div>
       <div class="card"><strong>915 MHz</strong><p>LoRa telemetry from buoy to a Feather RP2040 shore receiver.</p></div>
-      <div class="card"><strong>USB serial</strong><p>Local Mission Control with live serial, simulation, and CSV replay.</p></div>
+      <div class="card"><strong>ESP Wi-Fi</strong><p>Planned connectivity to Wi-Fi access points near deployment locations for transferring stored measurements to research infrastructure.</p></div>
     </div>
-    <img class="case-dashboard" src="/assets/nasa-mission-control.png" alt="Mission Control dashboard displaying simulated position and environmental readings" loading="lazy">
-    <p class="muted">Mission Control simulator screenshot. Shown telemetry is synthetic, not a field measurement.</p>
+    <div class="data-flow" aria-label="Conceptual data workflow">
+      <div><strong>01 · Sense</strong><span>Environmental sensors and GPS / IMU</span></div><div><strong>02 · Log</strong><span>STM32 and local microSD storage</span></div><div><strong>03 · Transfer</strong><span>LoRa now; ESP Wi-Fi planned</span></div><div><strong>04 · Analyze</strong><span>Research archive and future modeling</span></div>
+    </div>
+    <p>The demonstrated link sent selected readings through a 915 MHz LoRa radio to a Feather RP2040 receiver connected to a laptop over USB serial. The ESP-based Wi-Fi interface was explored in the electronics design for a planned network of access points. It is intended to support data offload where connectivity is available; the operational network and research ingestion service were not deployed or validated.</p>
+    <h3>Mission Control dashboard</h3>
+    <p>Our local dashboard combines GPS tracking, environmental telemetry, a 3D buoy attitude preview, temperature history and system diagnostics. Operators can monitor a live receiver, run a simulator or replay compatible logged data.</p>
+    <div class="dashboard-gallery">
+      <figure><a href="/assets/mission-control-gps.png" target="_blank" rel="noopener"><img class="case-dashboard" src="/assets/mission-control-gps.png" alt="Mission Control overview with a geographical basemap, simulated GPS position, temperature, humidity, heading and radio readings" loading="lazy"></a><figcaption>GPS overview — original dashboard running in Simulator mode with a USGS National Map basemap substituted locally for this capture. The position is illustrative, near the Texas coast, not a Rio Grande deployment or real GPS fix. Select the image to enlarge.</figcaption></figure>
+      <figure><a href="/assets/mission-control-motion.png" target="_blank" rel="noopener"><img class="case-dashboard" src="/assets/mission-control-motion.png" alt="CAD-derived front and isometric buoy views with simulated roll, pitch and heading gauges" loading="lazy"></a><figcaption>Motion panel — the CAD-derived model follows synthetic roll, pitch and heading. Raw accelerometer and gyroscope fields are unavailable in this simulator session.</figcaption></figure>
+      <figure><a href="/assets/mission-control-history.png" target="_blank" rel="noopener"><img class="case-dashboard" src="/assets/mission-control-history.png" alt="Mission Control temperature history with water and air series and recent events panel" loading="lazy"></a><figcaption>Temperature history and events — synthetic air and water readings demonstrate trends, while the event panel reports diagnostic activity during a session.</figcaption></figure>
+    </div>
     <a class="text-link" href="https://github.com/ricMejia1/NASA-VITAL-Micro-Buoy/tree/main/software" target="_blank" rel="noopener">Dashboard source and setup ↗</a>
+  </section>
+  <section class="case-section" id="motion">
+    <h2>Understanding how the buoy moves</h2>
+    <p>The inertial measurement unit (IMU) adds a new dimension to environmental monitoring. The accelerometer records motion along three axes in m/s², while the gyroscope measures angular velocity in degrees per second. Orientation estimates can drive the dashboard’s front and isometric 3D views.</p>
+    <div class="case-evidence research-cards">
+      <div class="card"><strong>Attitude</strong><p>Roll, pitch and heading help characterize tilt, rotation, stability and recovery from disturbances.</p></div>
+      <div class="card"><strong>Motion trends</strong><p>Compare acceleration and angular rate over time to identify unusual movement, estimate dominant oscillation periods and characterize motion intensity.</p></div>
+      <div class="card"><strong>Wave research</strong><p>With sufficiently fast, calibrated samples and a validated motion model, researchers could estimate heave and wave period, and investigate wave-height estimation.</p></div>
+    </div>
+    <p class="case-note"><strong>Analysis boundary:</strong> Acceleration includes gravity, and integrating it directly can accumulate substantial drift. Reliable wave-height estimates require sensor calibration, orientation/gravity compensation, appropriate sampling and filtering, and comparison with independent reference measurements. The roughly five-second prototype telemetry cadence is not adequate for resolving fast wave dynamics. The current 3D visualization displays orientation, not a validated wave-height calculation.</p>
   </section>
   <section class="case-section" id="validation">
     <h2>Testing and engineering evidence</h2>

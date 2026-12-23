@@ -640,3 +640,24 @@ dialog{border:1px solid var(--line);border-radius:14px;max-width:800px;max-heigh
 @media(max-width:1000px){.container{padding:0 24px}.hero{gap:30px;padding-top:54px}.hero h1{font-size:clamp(3.1rem,6.9vw,5.3rem)}.topbar{gap:15px}.feature-info{padding:17px}.grid{gap:16px}}
 @media(max-width:760px){.container{padding:0 18px}.topbar{min-height:65px;height:65px}.hero{grid-template-columns:1fr;gap:28px;padding:42px 0 30px}.hero h1{font-size:clamp(3.25rem,11vw,5rem)}.identity{margin-bottom:21px}.hero .lead{margin-bottom:20px}.hero-focus{font-size:.76rem}.feature-visual{aspect-ratio:1.38}.impact-strip{grid-template-columns:1fr;padding:14px 0}.impact-strip>div,.impact-strip>div:first-child{border-left:0;padding:12px 0;border-bottom:1px solid var(--line)}.impact-strip>div:last-child{border:0}.impact-strip strong{font-size:1.4rem}.impact-strip span{max-width:none}.section-head{display:flex;align-items:flex-start;flex-direction:column;gap:9px}.section-head p{font-size:.91rem}.filter-bar{gap:6px}.filter-bar .btn{font-size:.78rem;padding:6px 11px}.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}.case-hero{grid-template-columns:1fr;gap:20px}.case-hero .case-portrait{aspect-ratio:5/4}.case-figures,.case-evidence{grid-template-columns:1fr}.case-nav{margin:20px 0 30px}.case-main{padding-bottom:40px}.tl-item{padding-left:25px}.timeline{padding-left:26px}.timeline::before{left:19px}.footer-inner{justify-content:flex-start}.footer-inner span{width:100%}}
 @media(prefers-reduced-motion:reduce){.hero-feature:hover,.project-card:hover{transform:none}}
+
+/* Research case study: consistent framing, readable evidence, and natural dashboard proportions. */
+.case-intro{font-size:1.22rem;font-weight:650;line-height:1.5;color:var(--brand)}
+.case-sources{font-size:.84rem;color:var(--muted);line-height:1.7}
+.case-sources a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.hardware-gallery .case-figures figure{display:flex;flex-direction:column}
+.hardware-gallery .case-figures img{display:block;aspect-ratio:4/3;object-fit:contain;padding:12px;box-sizing:border-box;background:#f0efeb}
+.hardware-gallery .case-figures figcaption{flex:1;display:flex;align-items:center;min-height:52px}
+.case-figures figure img{display:block}
+.data-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}
+.data-flow>div{border-top:3px solid var(--brand);background:var(--surface);padding:15px;border-radius:0 0 8px 8px;min-width:0}
+.data-flow strong,.data-flow span{display:block}
+.data-flow strong{font-size:.93rem;color:var(--brand);margin-bottom:7px}
+.data-flow span{font-size:.83rem;line-height:1.5;color:var(--muted)}
+.dashboard-gallery{display:grid;gap:22px;margin:24px 0}
+.dashboard-gallery figure{margin:0;min-width:0}
+.dashboard-gallery a{display:block}
+.dashboard-gallery .case-dashboard{display:block;height:auto;object-fit:contain;background:#eef1ef}
+.dashboard-gallery figcaption{font-size:.88rem;color:var(--muted);margin:9px 0;line-height:1.55}
+.research-cards strong{font-size:1.2rem}
+@media(max-width:760px){.data-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.hardware-gallery .case-figures figcaption{min-height:0}.case-intro{font-size:1.1rem}}
